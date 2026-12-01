@@ -1,0 +1,18 @@
+{
+  "name": "tihiysvet-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Лид-студия «Тихий свет»: обращение покупателя → карточка → каталог → черновик (локальное приложение на z.ai API)",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "test": "node --test tests/acceptance.test.js"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "openai": "^4.73.1"
+  }
+}

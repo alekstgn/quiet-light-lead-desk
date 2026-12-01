@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Лид-студия Тихий свет</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">◍</span>
+      <div>
+        <h1>Лид-студия «Тихий свет»</h1>
+        <p class="sub">Помощник менеджера: обращение → карточка → каталог → черновик · локальная сборка на z.ai API</p>
+      </div>
+    </div>
+    <div id="health" class="health">Проверка состояния…</div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <label class="field-label" for="message">Сообщение покупателя</label>
+      <textarea id="message" maxlength="4000" rows="5"
+        placeholder="Вставьте обращение покупателя (до 4000 символов)"></textarea>
+      <div class="row">
+        <button id="btn-load" class="ghost">Загрузить обращение</button>
+        <select id="sample" class="ghost select" title="Какой пример загрузить"></select>
+        <span class="spacer"></span>
+        <span id="counter" class="counter">0 / 4000</span>
+      </div>
+      <div class="row">
+        <button id="btn-text" class="primary">Получить текстовый ответ</button>
+        <button id="btn-card" class="primary">Собрать карточку</button>
+        <button id="btn-catalog" class="primary" disabled>Проверить каталог</button>
+        <button id="btn-save" class="accent" disabled>Сохранить черновик</button>
+      </div>
+      <p class="hint">Загрузка сообщения сама по себе модель не вызывает. Во время запроса кнопки отключены, текст сохраняется.</p>
+    </section>
+
+    <div id="error" class="error hidden"></div>
+    <div id="busy" class="busy hidden">Обработка…</div>
+
+    <section id="text-panel" class="panel hidden">
+      <h2>Текстовый ответ</h2>
+      <div id="text-result" class="result-text"></div>
+    </section>
+
+    <section id="card-panel" class="panel hidden">
+      <h2>Карточка обращения <span id="card-status" class="badge"></span></h2>
+      <div id="card-grid" class="card-grid"></div>
+      <div class="clarify">
+        <h3>Что уточнить</h3>
+        <ul id="card-missing"></ul>
+      </div>
+    </section>
+
+    <section id="catalog-panel" class="panel hidden">
+      <h2>Проверка каталога</h2>
+      <div class="catalog-cols">
+        <div class="col">
+          <h3>Из сообщения</h3>
+          <ul id="cat-from-message"></ul>
+        </div>
+        <div class="col">
+          <h3>Из каталога</h3>
+          <ul id="cat-from-catalog"></ul>
+        </div>
+        <div class="col">
+          <h3>Расчёт приложения</h3>
+          <ul id="cat-calc"></ul>
+        </div>
+        <div class="col">
+          <h3>Что уточнить</h3>
+          <ul id="cat-clarify"></ul>
+        </div>
+      </div>
+      <h3>Объяснение модели</h3>
+      <div id="cat-explanation" class="result-text"></div>
+    </section>
+
+    <section id="save-panel" class="panel hidden">
+      <h2>Сохранение черновика</h2>
+      <p id="save-preview" class="result-text"></p>
+      <div class="row">
+        <button id="btn-confirm" class="accent">Подтверждаю сохранение</button>
+      </div>
+      <div id="save-result" class="result-text"></div>
+    </section>
+
+    <section id="leads-panel" class="panel hidden">
+      <h2>Сохранённые обращения</h2>
+      <table id="leads-table" class="leads">
+        <thead>
+          <tr><th>ID</th><th>Создан</th><th>Товар</th><th>Шт.</th><th>Сумма, ₽</th><th>Вопросы</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="lead-detail" class="lead-detail hidden"></div>
+    </section>
+
+    <section id="how-panel" class="panel">
+      <h2>Как получен результат</h2>
+      <div id="how" class="how">Пока нет выполненных этапов.</div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Локальное приложение магазина «Тихий свет». Сервер отвечает только на 127.0.0.1.
+    Черновик — не заказ и не резерв. Решения принимает менеджер.
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

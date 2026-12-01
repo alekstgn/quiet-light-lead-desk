@@ -1,0 +1,16 @@
+# Настройка ключа z.ai для Windows PowerShell.
+# Блок заменяет существующий .env. Откройте PowerShell, вставьте блок целиком,
+# затем введите ключ по приглашению. Ключ нигде не выводится.
+
+& {
+    $ErrorActionPreference = "Stop"
+    $tihiyFolder = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "TihiySvet-API"
+    Set-Location -LiteralPath $tihiyFolder
+    $tihiySecret = Read-Host "Вставьте API-ключ z.ai и нажмите Enter" -AsSecureString
+    $tihiyKey = [System.Net.NetworkCredential]::new("", $tihiySecret).Password
+    "ZAI_API_KEY=$tihiyKey`nGLM_MODEL=glm-5.3-flash" |
+        Set-Content -LiteralPath ".env" -Encoding utf8
+    $tihiySecret.Dispose()
+    Remove-Variable tihiyKey, tihiySecret
+    Write-Host "Настройка сохранена без вывода ключа. Перезапустите сервер (npm run dev)."
+}

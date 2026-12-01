@@ -1,0 +1,11 @@
+# Секреты и локальные данные
+.env
+data/generated/
+*.log
+
+# Зависимости
+node_modules/
+
+# Служебное
+.DS_Store
+Thumbs.db
