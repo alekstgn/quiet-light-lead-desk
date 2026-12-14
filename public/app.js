@@ -5,6 +5,29 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
+
+  // Минимальный Markdown-рендер для ответов модели (без внешних библиотек)
+  function mdToHtml(src) {
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const lines = esc(src || "").split(/\r?\n/);
+    const out = [];
+    let inList = false;
+    for (const line of lines) {
+      let h = line
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/(^|\s)\*([^*\n]+)\*/g, "$1<em>$2</em>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+      const hm = h.match(/^(#{1,4})\s+(.*)$/);
+      const li = h.match(/^\s*[-*]\s+(.*)$/) || h.match(/^\s*\d+\.\s+(.*)$/);
+      if (hm) { if (inList) { out.push("</ul>"); inList = false; } out.push("<h3>" + hm[2] + "</h3>"); continue; }
+      if (li) { if (!inList) { out.push("<ul>"); inList = true; } out.push("<li>" + li[1] + "</li>"); continue; }
+      if (inList) { out.push("</ul>"); inList = false; }
+      if (h.trim() === "") out.push("<br>"); else out.push("<p>" + h + "</p>");
+    }
+    if (inList) out.push("</ul>");
+    return out.join("");
+  }
+
   const els = {
     message: $("message"), counter: $("counter"), health: $("health"),
     load: $("btn-load"), sample: $("sample"),
@@ -143,7 +166,7 @@
     try {
       const data = await post("/api/text", { message: els.message.value });
       els.textPanel.classList.remove("hidden");
-      els.textResult.textContent = data.text;
+      els.textResult.innerHTML = mdToHtml(data.text);
       renderHow("Текстовый ответ", data.meta);
     } catch (e) {
       showError(e.message + "\nТекст сообщения сохранён.");
@@ -233,7 +256,7 @@
       if (!calc.delivery_date) clarify.push("Дата поставки не подтверждена — срок согласовать отдельно.");
       (lastCard.card.missing_fields || []).forEach((m) => clarify.push("Нет сведения: " + m + "."));
       els.catClar.innerHTML = clarify.map((x) => "<li>" + x + "</li>").join("") || "<li>Нечего уточнять.</li>";
-      els.catExpl.textContent = data.explanation || "";
+      els.catExpl.innerHTML = mdToHtml(data.explanation || "");
       els.save.disabled = false;
       els.savePanel.classList.add("hidden");
       renderHow("Функция get_catalog_item (реальный function_call)", data.meta,
