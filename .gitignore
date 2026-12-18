@@ -9,3 +9,5 @@ node_modules/
 # Служебное
 .DS_Store
 Thumbs.db
+screenshots/07_task_created.png
+screenshots/08_task_run_now.png
