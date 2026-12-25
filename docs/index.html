@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiet Light — лид-студия «Тихий свет»</title>
+<style>
+:root{--bg:#f5f2ec;--card:#ffffff;--text:#26251f;--mut:#6a675e;--green:#2e6b4f;--line:#c5cec3;--accent:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header{padding:34px 7%;border-bottom:1px solid var(--line)}
+h1{margin:0 0 6px;font-size:34px;letter-spacing:-1px}
+.sub{color:var(--mut)}
+main{max-width:1080px;margin:auto;padding:28px 24px 50px}
+h2{font-size:22px;margin:34px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+img{max-width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+.cap{color:var(--mut);font-size:13px;margin-top:6px}
+ol,ul{padding-left:22px}
+li{margin:5px 0}
+.tag{display:inline-block;background:#e4defc;color:var(--accent);border-radius:20px;padding:3px 12px;font-size:13px;margin-right:6px}
+a{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mut)}
+@media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+<span class="tag">Node.js</span><span class="tag">z.ai · GLM</span><span class="tag">tkinter</span><span class="tag">MCP</span><span class="tag">Git</span>
+</div>
+<h1>Quiet Light — лид-студия «Тихий свет»</h1>
+<p class="sub">Локальное приложение: свободное сообщение покупателя → карточка по схеме → проверка каталога → черновик обращения после подтверждения менеджера.</p>
+</header>
+<main>
+
+<h2>Задача</h2>
+<p>Магазин светильников принимает обращения покупателей в свободной форме. Менеджер вручную переносит их в карточки,
+сверяет цены и наличие с каталогом и рискует сохранить заказ без проверки условий. Нужен инструмент, который
+подготовит карточку и покажет расхождения, а решение оставит человеку.</p>
+
+<h2>Решение</h2>
+<div class="card">
+<ol>
+<li>Модель по схеме извлекает из сообщения товар, количество, бюджет и контакт; неизвестные поля остаются пустыми.</li>
+<li>Приложение сверяет запрос с каталогом и считает итог по данным площадки, а не модели.</li>
+<li>Черновик обращения сохраняется в локальную CRM только после подтверждения менеджера; повтор операции не создаёт дубль.</li>
+<li>Токен модели и ключи хранятся в окружении сервера; в репозитории их нет.</li>
+</ol>
+</div>
+
+<h2>Проверяемый сценарий</h2>
+<div class="card">
+<ol>
+<li>Вставить сообщение: «Нужны 12 белых ламп “Луна 01” для отеля. Бюджет до 60 000 ₽».</li>
+<li>Нажать «Скрыть данные» → карточка: товар, количество, бюджет.</li>
+<li>Проверить каталог: 12 × 5 900 = 70 800 ₽ при бюджете 60 000 ₽.</li>
+<li>Подтвердить и сохранить черновик — запись появляется один раз, повтор её не дублирует.</li>
+</ol>
+</div>
+
+<h2>Интерфейс и результаты</h2>
+<div class="grid2">
+<div><img src="screenshots/01_text_answer.png" alt="Ответ модели"><div class="cap">Ответ модели: извлечённые поля и вопросы к покупателю.</div></div>
+<div><img src="screenshots/02_card.png" alt="Карточка обращения"><div class="cap">Карточка обращения по схеме — неизвестные поля пустые.</div></div>
+<div><img src="screenshots/03_catalog.png" alt="Проверка каталога"><div class="cap">Сверка с каталогом: итог и расхождения с бюджетом.</div></div>
+<div><img src="screenshots/04_saved_draft_idempotent.png" alt="Черновик сохранён"><div class="cap">Черновик сохранён после подтверждения; повтор операции не дублирует запись.</div></div>
+</div>
+
+<h2>Проверки</h2>
+<div class="card">
+<p>Приёмка: 16 из 16 автоматических проверок — запуск, карточка, каталог, сохранение, повторы, outage, приватность.
+Полный журнал: <a href="https://github.com/alekstgn/quiet-light-lead-desk/blob/main/ACCEPTANCE.md">ACCEPTANCE.md</a>.</p>
+</div>
+
+<h2>Материалы</h2>
+<table>
+<tr><th>Что</th><th>Где</th></tr>
+<tr><td>Исходники и README</td><td><a href="https://github.com/alekstgn/quiet-light-lead-desk">Репозиторий</a></td></tr>
+<tr><td>Версия для скачивания</td><td><a href="https://github.com/alekstgn/quiet-light-lead-desk/releases/tag/v1.0.0">Релиз v1.0.0 (ZIP)</a></td></tr>
+<tr><td>Паспорт проекта</td><td><a href="паспорт.md">паспорт.md</a></td></tr>
+<tr><td>Приёмка и демонстрация</td><td><a href="ACCEPTANCE.md">ACCEPTANCE.md</a> · <a href="DEMO.md">DEMO.md</a></td></tr>
+</table>
+
+<h2>Границы</h2>
+<p class="card">Приложение локальное (127.0.0.1), публикация и многопользовательский доступ не входили в первую версию.
+Ключ модели хранится локально. Демо-данные вымышлены.</p>
+</main>
+<footer style="padding:10px 26px 30px;color:var(--mut);font-size:12.5px">Quiet Light · рабочая версия v1.0.0 · собрано как итоговый проект курса</footer>
+</body>
+</html>
